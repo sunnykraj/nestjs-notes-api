@@ -1,7 +1,9 @@
-import {  Injectable,ConflictException } from '@nestjs/common';
+import {  Injectable,ConflictException,UnauthorizedException } from '@nestjs/common';
 import { RegisterDto } from './dto/register.dto/register.dto.js';
 import { PasswordService } from './password.service.js';
 import { PrismaService } from '../prisma/prisma.service.js';
+import { LoginDTO } from './dto/login.dto.js';
+import { JwtService } from '@nestjs/jwt';
 
 
 @Injectable()
@@ -9,8 +11,9 @@ export class AuthService {
 
   
     constructor(
-        private passwordService: PasswordService,
-        private prisma: PrismaService
+        private readonly passwordService: PasswordService,
+        private readonly prisma: PrismaService,
+        private readonly jwtService:JwtService
     ) {}
     // to create the user in database
     async register( body:RegisterDto){
@@ -52,8 +55,35 @@ export class AuthService {
     }
 
     //login user using the access token
-    login():string{
-        return "user is successfully login"
+   async login(body:LoginDTO):Promise<any>{
+    console.log("started the login function")
+       
+        const user=await this.prisma.users.findUnique({
+            where:{
+                email:body.email
+            }
+        })
+        if(!user){
+            throw new UnauthorizedException('Invalid email or password')
+        }
+console.log("user is found")
+        const isPassword= await this.passwordService.verifyPassword(user.password,body.password)
+        if(!isPassword){
+            throw new UnauthorizedException('Invalid email or password')
+        }
+        console.log("password is verfiy")
+        const payload = {
+            sub:user.id,
+            email:user.email
+        }
+        const accessToken = await this.jwtService.signAsync(payload)
+       return {
+        message:'User Login successfully',
+        access_token:accessToken,
+        token_type:'Bearer',
+        expires_in:900
+       }
+       
     }
     
     // to get the all the note for the given access token
