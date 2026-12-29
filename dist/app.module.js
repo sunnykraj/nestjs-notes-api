@@ -11,6 +11,7 @@ import { AppService } from './app.service.js';
 import { AuthModule } from './auth/auth.module.js';
 import { PrismaModule } from './prisma/prisma.module.js';
 import { ConfigModule } from '@nestjs/config';
+import { NotesModule } from './notes/notes.module.js';
 export const { ObserveModule, ObserveInstrument } = createObserveModule();
 let AppModule = class AppModule {
 };
@@ -20,7 +21,7 @@ AppModule = __decorate([
             ConfigModule.forRoot({
                 isGlobal: true,
             }),
-            AuthModule, PrismaModule
+            AuthModule, PrismaModule, NotesModule
         ],
         controllers: [AppController],
         providers: [AppService],

@@ -22,3 +22,8 @@ export * from './enums.js';
  * 
  */
 export type users = Prisma.usersModel
+/**
+ * Model notes
+ * 
+ */
+export type notes = Prisma.notesModel
