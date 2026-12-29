@@ -17,26 +17,5 @@ export class AuthController {
         return this.authService.login(body)
     }
 
-    @Get('allNotes')
-    getAllNotes(){
-        return this.authService.getAllNote()
-    }
-    @Post('notes')
-    createNotes(){
-        return this.authService.createNote()
-    }
-    @Get(':id')
-    getNotesWithId(@Param('id') id:number){
-        return this.authService.getAllNotesId()
-    }
-
-    @Patch('update')
-    updateNote(){
-        return this.authService.updateNote()
-    }
-    
-    @Delete('delete')
-    deleteNote(){
-        return this.authService.deleteNote()
-    }
+ 
 }

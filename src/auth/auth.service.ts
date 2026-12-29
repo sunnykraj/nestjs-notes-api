@@ -85,28 +85,4 @@ console.log("user is found")
        }
        
     }
-    
-    // to get the all the note for the given access token
-    getAllNote():string{
-        return "we return all the Notes"
-    }
-
-    // to write the note on db
-    createNote():string{
-        return "created the note successfully"
-    }
-
-    // return all the note with the give id
-    getAllNotesId():string{
-        return "we return all the note with Id"
-    }
-
-    // update the notes with the passed token 
-    updateNote():string{
-        return "update the note successfully"
-    }
- // delete the notes with pass id
-    deleteNote():string{
-        return "delete the notes with the passed id"
-    }
 }

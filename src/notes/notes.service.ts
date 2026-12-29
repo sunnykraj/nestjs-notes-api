@@ -10,6 +10,7 @@ constructor(
 ){}
 
 async findAllNotes(userId:number){
+    console.log('find the all notes')
 return this.prismaService.notes.findMany({
     where:{
         userId
