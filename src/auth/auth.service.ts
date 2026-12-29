@@ -17,6 +17,7 @@ export class AuthService {
     ) {}
     // to create the user in database
     async register( body:RegisterDto){
+        //checking the user is already exits in the db
       const existingUser = await this.prisma.users.findUnique({
             where: {
                 email: body.email,
@@ -27,11 +28,12 @@ export class AuthService {
                 'Email already registered',
             );
         }
+        //changing the plain text to hashed password
          const hashedPassword =
             await this.passwordService.hashPassword(
                 body.password,
             );
-
+         // adding the user to the db
             const user = await this.prisma.users.create({
             data: {
                 fname: body.fname,
@@ -57,16 +59,18 @@ export class AuthService {
     //login user using the access token
    async login(body:LoginDTO):Promise<any>{
     console.log("started the login function")
-       
+       //find the user with the give email
         const user=await this.prisma.users.findUnique({
             where:{
                 email:body.email
             }
         })
+        //checking user and if found then throw an error
         if(!user){
             throw new UnauthorizedException('Invalid email or password')
         }
-console.log("user is found")
+        console.log("user is found")
+        //cheking the password is correct or not
         const isPassword= await this.passwordService.verifyPassword(user.password,body.password)
         if(!isPassword){
             throw new UnauthorizedException('Invalid email or password')
@@ -76,6 +80,7 @@ console.log("user is found")
             sub:user.id,
             email:user.email
         }
+        // generating the access token
         const accessToken = await this.jwtService.signAsync(payload)
        return {
         message:'User Login successfully',
