@@ -57,7 +57,7 @@ export class AuthService {
     }
 
     //login user using the access token
-   async login(body:LoginDTO):Promise<any>{
+   async login(body:LoginDTO){
     console.log("started the login function")
        //find the user with the give email
         const user=await this.prisma.users.findUnique({
