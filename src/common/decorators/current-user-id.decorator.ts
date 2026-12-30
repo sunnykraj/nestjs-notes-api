@@ -4,6 +4,6 @@ export const CurrentUserId = createParamDecorator(
     (_data: unknown, ctx:ExecutionContext): number =>{
     const request = ctx.switchToHttp().getRequest()
     console.log(request.user)
-    return request.user?.userId
+    return request.user?.id
     }
 )
