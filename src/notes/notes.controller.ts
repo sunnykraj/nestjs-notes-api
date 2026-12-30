@@ -14,6 +14,7 @@ export class NotesController {
     @Post()
     Create(@CurrentUserId() userId:number,
             @Body() body:CreateNotesDTO){
+                console.log(userId);
        return this.notesService.createNote(userId,body)
     }
     @Get()

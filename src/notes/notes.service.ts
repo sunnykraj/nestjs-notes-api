@@ -22,7 +22,7 @@ async createNote(userId:number,body:CreateNotesDTO){
         data:{
             title:body.title,
             content:body.content,
-            userId
+           userId
         }
     })
 }
