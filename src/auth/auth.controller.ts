@@ -11,11 +11,8 @@ export class AuthController {
     registerUser(@Body() body:RegisterDto){
         return this.authService.register(body)
     }
-
     @Post('login')
     login(@Body() body:LoginDTO){
         return this.authService.login(body)
-    }
-
- 
+    } 
 }

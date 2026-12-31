@@ -27,7 +27,7 @@ async createNote(userId:number,body:CreateNotesDTO){
     })
 }
 async findOne(id:number,userId:number){
-    const note= this.prismaService.notes.findFirst({
+    const note=await this.prismaService.notes.findFirst({
         where:{
             id,userId
         }
@@ -43,8 +43,8 @@ async updateNote(id:number,userId:number,body:UpdateNotesDTO){
         id,userId
     },
     data:{
-        ...(body.title===undefined && {title:body.title}),
-        ...(body.content===undefined && {title:body.content})
+        ...(body.title!==undefined && {title:body.title}),
+        ...(body.content!==undefined && {content:body.content})
     }
    })
    if(result.count===0){
